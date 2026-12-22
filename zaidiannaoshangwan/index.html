@@ -1,0 +1,1049 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>葫芦侠电脑版官网_下载安装教程_安卓模拟器运行指南</title>
+<meta name="description" content="葫芦侠电脑版官网，提供葫芦侠电脑版下载、安装步骤、安卓模拟器运行说明与常见问题解答，助你在电脑上便捷使用葫芦侠社区与游戏资源。">
+<meta name="keywords" content="葫芦侠电脑版,葫芦侠电脑版官网,葫芦侠电脑版下载,葫芦侠安卓模拟器,葫芦侠安装教程">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://www.huluxia-pc.com/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="葫芦侠电脑版官网_下载安装教程_安卓模拟器运行指南">
+<meta property="og:description" content="葫芦侠电脑版官网，提供下载安装教程、模拟器运行指南与常见问题解答。">
+<meta property="og:url" content="https://www.huluxia-pc.com/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://www.huluxia-pc.com/#website",
+      "name": "葫芦侠电脑版官网",
+      "url": "https://www.huluxia-pc.com/",
+      "inLanguage": "zh-CN",
+      "description": "葫芦侠电脑版下载、安装教程与安卓模拟器运行指南。",
+      "publisher": { "@id": "https://www.huluxia-pc.com/#organization" }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://www.huluxia-pc.com/#organization",
+      "name": "葫芦侠电脑版",
+      "url": "https://www.huluxia-pc.com/",
+      "logo": "https://www.huluxia-pc.com/assets/logo.png",
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "telephone": "400-860-2688",
+        "contactType": "customer service",
+        "areaServed": "CN",
+        "availableLanguage": ["Chinese"]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.huluxia-pc.com/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "葫芦侠电脑版是官方原生客户端吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "葫芦侠官方未发布独立的 Windows 原生安装包。当前主流的葫芦侠电脑版使用方式，是在 Windows 电脑上通过安卓模拟器运行安卓版应用，体验与官方移动端一致。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "运行葫芦侠电脑版需要什么配置？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "建议使用 64 位 Windows 10 或以上系统，四核处理器，8GB 内存，独立显卡并开启虚拟化功能，预留 10GB 以上磁盘空间，运行更流畅。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "葫芦侠电脑版如何多开与数据互通？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "模拟器多开实例之间互不干扰。登录同一葫芦侠账号可在多端查看收藏与发帖记录，本地缓存文件不会自动同步，需要手动备份。"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+  :root{
+    --ink:#16241f;
+    --ink-2:#3c5148;
+    --ink-3:#6b7f76;
+    --line:#d9e3dd;
+    --bg:#f4f8f5;
+    --card:#ffffff;
+    --brand:#0e7c5a;
+    --brand-dark:#0a5c43;
+    --brand-soft:#e2f2ea;
+    --accent:#e2711d;
+    --accent-soft:#fdeee0;
+    --radius:16px;
+    --shadow:0 10px 30px rgba(14,60,44,.10);
+    --maxw:1180px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,"Segoe UI",sans-serif;
+    color:var(--ink);
+    background:var(--bg);
+    line-height:1.75;
+    font-size:1rem;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%;height:auto;display:block}
+  a{color:var(--brand-dark);text-decoration:none}
+  a:hover{color:var(--accent)}
+  h1,h2,h3,h4{line-height:1.35;margin:0 0 .6em}
+  p{margin:0 0 1em}
+  ul{margin:0 0 1em;padding-left:1.2em}
+  .wrap{width:min(100% - 2rem, var(--maxw));margin-inline:auto}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+  /* header */
+  .site-header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(244,248,245,.92);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .header-inner{display:flex;align-items:center;gap:1rem;padding:.65rem 0}
+  .logo{display:flex;align-items:center;gap:.55rem;font-weight:800;font-size:1.12rem;letter-spacing:.02em;color:var(--ink);flex:0 0 auto}
+  .logo-mark{
+    width:34px;height:34px;border-radius:11px;
+    background:linear-gradient(135deg,var(--brand),#2fb583);
+    color:#fff;display:grid;place-items:center;font-size:1rem;font-weight:800;
+    box-shadow:0 6px 14px rgba(14,124,90,.32);
+  }
+  .nav{margin-left:auto}
+  .nav ul{display:flex;list-style:none;margin:0;padding:0;gap:.15rem}
+  .nav a{
+    display:block;padding:.5rem .72rem;border-radius:9px;
+    font-size:.93rem;color:var(--ink-2);font-weight:600;
+    transition:background .2s,color .2s;
+  }
+  .nav a:hover,.nav a:focus-visible{background:var(--brand-soft);color:var(--brand-dark);outline:none}
+  .nav a.active{background:var(--brand);color:#fff}
+  .nav-toggle{
+    margin-left:auto;display:none;border:1px solid var(--line);background:#fff;
+    border-radius:10px;padding:.45rem .7rem;font-size:1rem;cursor:pointer;color:var(--ink);
+  }
+  .nav-toggle:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+
+  /* hero */
+  .hero{
+    position:relative;overflow:hidden;
+    background:
+      radial-gradient(900px 420px at 82% -10%,rgba(47,181,131,.20),transparent 62%),
+      radial-gradient(700px 380px at 8% 110%,rgba(226,113,29,.14),transparent 60%),
+      linear-gradient(180deg,#ffffff,#eff7f2);
+    border-bottom:1px solid var(--line);
+  }
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:2.5rem;align-items:center;padding:3.4rem 0 3.6rem}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:.45rem;
+    background:var(--brand-soft);color:var(--brand-dark);
+    font-size:.82rem;font-weight:700;padding:.35rem .8rem;border-radius:999px;margin-bottom:1rem;
+  }
+  .hero h1{font-size:clamp(1.7rem,4.2vw,2.6rem);letter-spacing:-.01em;margin-bottom:.7rem}
+  .hero h1 em{font-style:normal;color:var(--brand)}
+  .hero .lead{font-size:1.02rem;color:var(--ink-2);max-width:56ch}
+  .btn-row{display:flex;flex-wrap:wrap;gap:.7rem;margin:1.4rem 0 1rem}
+  .btn{
+    display:inline-flex;align-items:center;gap:.4rem;
+    padding:.72rem 1.25rem;border-radius:11px;font-weight:700;font-size:.95rem;
+    border:1px solid transparent;cursor:pointer;transition:transform .18s,box-shadow .18s,background .18s,color .18s;
+  }
+  .btn-primary{background:var(--brand);color:#fff;box-shadow:0 8px 20px rgba(14,124,90,.28)}
+  .btn-primary:hover{background:var(--brand-dark);transform:translateY(-2px);color:#fff}
+  .btn-accent{background:var(--accent);color:#fff;box-shadow:0 8px 20px rgba(226,113,29,.26)}
+  .btn-accent:hover{background:#c85f12;transform:translateY(-2px);color:#fff}
+  .btn-ghost{background:#fff;border-color:var(--line);color:var(--ink-2)}
+  .btn-ghost:hover{border-color:var(--brand);color:var(--brand-dark);transform:translateY(-2px)}
+  .btn:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+  .stat-row{display:flex;flex-wrap:wrap;gap:1.6rem;margin-top:1.4rem}
+  .stat b{display:block;font-size:1.35rem;color:var(--brand-dark);letter-spacing:-.01em}
+  .stat span{font-size:.82rem;color:var(--ink-3)}
+  .hero-visual{
+    border-radius:22px;overflow:hidden;border:1px solid var(--line);
+    box-shadow:var(--shadow);background:#fff;
+    position:relative;
+  }
+  .hero-visual img{aspect-ratio:16/11;object-fit:cover;width:100%}
+  .hero-badge{
+    position:absolute;left:14px;bottom:14px;
+    background:rgba(255,255,255,.94);border:1px solid var(--line);
+    border-radius:12px;padding:.55rem .8rem;font-size:.8rem;color:var(--ink-2);
+    box-shadow:0 6px 16px rgba(0,0,0,.08);font-weight:600;
+  }
+
+  /* generic section */
+  section{padding:3.2rem 0}
+  .sec-head{max-width:62ch;margin-bottom:1.8rem}
+  .sec-head h2{font-size:clamp(1.35rem,2.9vw,1.85rem)}
+  .sec-head p{color:var(--ink-2)}
+  .kicker{font-size:.8rem;font-weight:800;letter-spacing:.14em;color:var(--accent);text-transform:uppercase;margin-bottom:.4rem}
+  .alt{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+
+  /* cards */
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem}
+  .grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:1.1rem}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:1.15rem 1.2rem;transition:transform .2s,box-shadow .2s,border-color .2s;
+  }
+  .card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#bfd9cc}
+  .card h3{font-size:1.02rem;margin-bottom:.45rem}
+  .card p{font-size:.92rem;color:var(--ink-2);margin-bottom:0}
+  .icon{
+    width:42px;height:42px;border-radius:12px;display:grid;place-items:center;
+    background:var(--brand-soft);color:var(--brand-dark);font-size:1.1rem;font-weight:800;margin-bottom:.8rem;
+  }
+  .icon.orange{background:var(--accent-soft);color:#b4580d}
+
+  /* steps */
+  .steps{counter-reset:s;display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+  .step{
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+    padding:1.1rem 1.15rem;position:relative;transition:transform .2s,box-shadow .2s;
+  }
+  .step:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+  .step::before{
+    counter-increment:s;content:counter(s);
+    display:grid;place-items:center;width:30px;height:30px;border-radius:9px;
+    background:var(--brand);color:#fff;font-weight:800;font-size:.9rem;margin-bottom:.7rem;
+  }
+  .step h3{font-size:.98rem;margin-bottom:.35rem}
+  .step p{font-size:.9rem;color:var(--ink-2);margin:0}
+
+  /* filter + search */
+  .toolbar{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center;margin-bottom:1.3rem}
+  .search-box{position:relative;flex:1 1 240px;min-width:200px}
+  .search-box input{
+    width:100%;padding:.68rem .9rem .68rem 2.2rem;border:1px solid var(--line);
+    border-radius:11px;font-size:.93rem;background:#fff;color:var(--ink);
+    transition:border-color .2s,box-shadow .2s;
+  }
+  .search-box input:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(14,124,90,.16)}
+  .search-box::before{content:"⌕";position:absolute;left:.75rem;top:50%;transform:translateY(-52%);color:var(--ink-3);font-size:1.05rem}
+  .tags{display:flex;flex-wrap:wrap;gap:.45rem}
+  .tag{
+    border:1px solid var(--line);background:#fff;color:var(--ink-2);
+    border-radius:999px;padding:.4rem .85rem;font-size:.85rem;font-weight:600;cursor:pointer;
+    transition:all .18s;
+  }
+  .tag:hover{border-color:var(--brand);color:var(--brand-dark)}
+  .tag.on{background:var(--brand);border-color:var(--brand);color:#fff}
+  .tag:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+  .result-count{font-size:.85rem;color:var(--ink-3);margin-bottom:.9rem}
+
+  /* topic cards */
+  .topic{
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+    overflow:hidden;display:flex;flex-direction:column;
+    transition:transform .2s,box-shadow .2s;
+  }
+  .topic:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+  .topic img{aspect-ratio:16/9;object-fit:cover;width:100%}
+  .topic-body{padding:1rem 1.1rem 1.1rem;display:flex;flex-direction:column;flex:1}
+  .topic-body .meta{font-size:.78rem;color:var(--ink-3);margin-bottom:.4rem}
+  .topic-body h3{font-size:1rem;margin-bottom:.35rem}
+  .topic-body p{font-size:.9rem;color:var(--ink-2);flex:1}
+  .topic-actions{display:flex;align-items:center;gap:.5rem;margin-top:.6rem;flex-wrap:wrap}
+  .act{
+    display:inline-flex;align-items:center;gap:.3rem;border:1px solid var(--line);
+    background:#fff;border-radius:9px;padding:.34rem .62rem;font-size:.82rem;color:var(--ink-2);
+    cursor:pointer;transition:all .18s;font-weight:600;
+  }
+  .act:hover{border-color:var(--brand);color:var(--brand-dark)}
+  .act:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+  .act.liked{background:var(--accent-soft);border-color:#f0c39b;color:#b4580d}
+  .act.saved{background:var(--brand-soft);border-color:#a9d6c2;color:var(--brand-dark)}
+  .empty-note{color:var(--ink-3);font-size:.92rem;padding:1.2rem 0}
+
+  /* faq */
+  .faq-item{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:.7rem;overflow:hidden}
+  .faq-q{
+    width:100%;text-align:left;background:none;border:0;padding:1rem 1.1rem;
+    display:flex;justify-content:space-between;gap:1rem;align-items:center;
+    font-size:.97rem;font-weight:700;color:var(--ink);cursor:pointer;
+  }
+  .faq-q:hover{color:var(--brand-dark)}
+  .faq-q:focus-visible{outline:2px solid var(--brand);outline-offset:-2px}
+  .faq-q .chev{color:var(--brand);font-size:1.1rem;transition:transform .22s;flex:0 0 auto}
+  .faq-item.open .chev{transform:rotate(45deg)}
+  .faq-a{max-height:0;overflow:hidden;transition:max-height .28s ease}
+  .faq-item.open .faq-a{max-height:400px}
+  .faq-a p{padding:0 1.1rem 1rem;margin:0;font-size:.92rem;color:var(--ink-2)}
+
+  /* split content */
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:center}
+  .split img{border-radius:var(--radius);border:1px solid var(--line);box-shadow:var(--shadow)}
+  .checklist{list-style:none;padding:0;margin:0}
+  .checklist li{display:flex;gap:.6rem;padding:.35rem 0;font-size:.94rem;color:var(--ink-2)}
+  .checklist li::before{content:"✓";color:var(--brand);font-weight:800;flex:0 0 auto}
+
+  /* table */
+  table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:.92rem}
+  th,td{padding:.75rem .9rem;text-align:left;border-bottom:1px solid var(--line)}
+  th{background:var(--brand-soft);color:var(--brand-dark);font-weight:700;font-size:.88rem}
+  tr:last-child td{border-bottom:0}
+  td{color:var(--ink-2)}
+
+  /* footer */
+  .site-footer{background:#122019;color:#c8d8d0;padding:2.6rem 0 1.4rem;margin-top:0}
+  .footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:1.6rem}
+  .site-footer h4{color:#fff;font-size:.95rem;margin-bottom:.7rem}
+  .site-footer ul{list-style:none;padding:0;margin:0}
+  .site-footer li{margin-bottom:.42rem;font-size:.88rem}
+  .site-footer a{color:#a9c2b7}
+  .site-footer a:hover{color:#fff}
+  .site-footer .logo{color:#fff}
+  .foot-desc{font-size:.88rem;color:#9fb8ac;max-width:38ch}
+  .copyright{border-top:1px solid rgba(255,255,255,.12);margin-top:1.8rem;padding-top:1rem;font-size:.82rem;color:#8fa79c;display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between}
+
+  /* misc interactions */
+  #toast{
+    position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);
+    background:#122019;color:#fff;padding:.65rem 1.1rem;border-radius:11px;font-size:.88rem;
+    opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:99;box-shadow:0 10px 26px rgba(0,0,0,.28);
+  }
+  #toast.show{opacity:1;transform:translate(-50%,0)}
+  #toTop{
+    position:fixed;right:18px;bottom:22px;width:44px;height:44px;border-radius:13px;
+    border:1px solid var(--line);background:#fff;color:var(--brand-dark);font-size:1.1rem;
+    cursor:pointer;box-shadow:var(--shadow);display:none;z-index:60;
+  }
+  #toTop.show{display:block}
+  #toTop:hover{background:var(--brand);color:#fff}
+  #toTop:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+
+  .modal-backdrop{
+    position:fixed;inset:0;background:rgba(10,26,20,.55);display:none;
+    place-items:center;padding:1rem;z-index:120;
+  }
+  .modal-backdrop.show{display:grid}
+  .modal{
+    background:#fff;border-radius:18px;max-width:520px;width:100%;padding:1.5rem;
+    box-shadow:0 24px 60px rgba(0,0,0,.3);max-height:86vh;overflow:auto;
+  }
+  .modal h3{margin-bottom:.5rem}
+  .modal p{font-size:.93rem;color:var(--ink-2)}
+  .modal-close{float:right;border:0;background:var(--brand-soft);color:var(--brand-dark);border-radius:9px;padding:.3rem .6rem;cursor:pointer;font-weight:700}
+  .modal-close:hover{background:var(--brand);color:#fff}
+  .modal textarea{
+    width:100%;min-height:96px;border:1px solid var(--line);border-radius:11px;padding:.7rem;
+    font-family:inherit;font-size:.93rem;color:var(--ink);margin:.6rem 0;resize:vertical;
+  }
+  .modal textarea:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(14,124,90,.16)}
+
+  /* responsive */
+  @media (max-width:1024px){
+    .hero-grid{grid-template-columns:1fr;gap:1.8rem;padding:2.6rem 0 2.8rem}
+    .grid-3{grid-template-columns:repeat(2,1fr)}
+    .steps{grid-template-columns:repeat(2,1fr)}
+    .footer-grid{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:820px){
+    .nav-toggle{display:block}
+    .nav{
+      position:absolute;left:0;right:0;top:100%;margin-left:0;
+      background:#fff;border-bottom:1px solid var(--line);
+      box-shadow:0 14px 26px rgba(14,60,44,.12);
+      max-height:0;overflow:hidden;transition:max-height .28s ease;
+    }
+    .nav.open{max-height:420px}
+    .nav ul{flex-direction:column;padding:.6rem 1rem 1rem;gap:0}
+    .nav li{border-bottom:1px solid var(--line)}
+    .nav li:last-child{border-bottom:0}
+    .nav a{padding:.75rem .5rem;border-radius:8px}
+  }
+  @media (max-width:640px){
+    body{font-size:.97rem}
+    section{padding:2.4rem 0}
+    .grid-3,.grid-2{grid-template-columns:1fr}
+    .steps{grid-template-columns:1fr}
+    .split{grid-template-columns:1fr;gap:1.3rem}
+    .footer-grid{grid-template-columns:1fr}
+    .stat-row{gap:1.1rem}
+    .btn{padding:.66rem 1.05rem;font-size:.92rem}
+    .hero-badge{left:10px;bottom:10px;font-size:.74rem}
+    table{font-size:.85rem}
+    th,td{padding:.6rem .65rem}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none !important;transition:none !important;scroll-behavior:auto !important}
+  }
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body id="top">
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top" aria-label="葫芦侠电脑版官网首页">
+      <span class="logo-mark" aria-hidden="true">葫</span>
+      <span>葫芦侠电脑版</span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-controls="mainNav" aria-expanded="false" aria-label="展开导航菜单">☰ 菜单</button>
+    <nav class="nav" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#overview">方案概览</a></li>
+        <li><a href="#install">安装教程</a></li>
+        <li><a href="#topics">使用专题</a></li>
+        <li><a href="#features">功能解析</a></li>
+        <li><a href="#specs">配置要求</a></li>
+        <li><a href="#faq">常见问题</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">● 2026 年 12 月更新 · 持续维护的电脑端运行方案</span>
+        <h1>在电脑上玩转<em>葫芦侠电脑版</em>，大屏键鼠更顺手</h1>
+        <p class="lead">葫芦侠电脑版官网为玩家提供一套清晰、可复现的电脑端使用路径：通过成熟安卓模拟器运行官方安卓版葫芦侠，实现大屏浏览、键盘操作、账号同步与资源管理。从环境检查、安装包获取、模拟器配置到常见故障排查，本站把每一步都拆解成可直接照做的操作说明，帮助新手在两十分钟内完成部署。</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="#install">查看安装教程</a>
+          <a class="btn btn-accent" href="#topics">浏览使用专题</a>
+          <button class="btn btn-ghost" id="copyLink" type="button">复制本页链接</button>
+        </div>
+        <div class="stat-row">
+          <div class="stat"><b>6 大环节</b><span>从环境准备到性能调优</span></div>
+          <div class="stat"><b>12 篇专题</b><span>覆盖画面、网络与数据</span></div>
+          <div class="stat"><b>20 分钟</b><span>新手完成首次部署</span></div>
+        </div>
+      </div>
+      <figure class="hero-visual" style="margin:0">
+        <img src="https://images.unsplash.com/photo-1593720213428-28a5b9e94613?auto=format&fit=crop&w=1100&q=70" width="1100" height="756" alt="电脑桌面上运行葫芦侠电脑版的安卓模拟器窗口与大屏操作界面" loading="eager">
+        <figcaption class="hero-badge">大屏 + 键鼠 + 多开，电脑端体验的关键</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <!-- OVERVIEW -->
+  <section id="overview">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">方案概览</p>
+        <h2>葫芦侠电脑版是什么，为什么要单独讲安装</h2>
+        <p>很多用户在搜索「葫芦侠电脑版」时，期待的是一个双击即可安装的 Windows 原生客户端。实际情况下，官方团队的重心长期放在移动端，电脑端的主流落地方式是通过安卓模拟器承载安卓版应用。理解这一点，是少走弯路、避免下载到非官方修改包的前提。</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <div class="icon" aria-hidden="true">电</div>
+          <h3>运行方式明确</h3>
+          <p>电脑端通过安卓模拟器加载安卓版葫芦侠，界面布局、功能入口与手机端保持一致，但可借助键盘快捷键与更大尺寸窗口完成浏览与下载操作，阅读长帖也更轻松。</p>
+        </article>
+        <article class="card">
+          <div class="icon orange" aria-hidden="true">同</div>
+          <h3>账号数据互通</h3>
+          <p>使用同一个葫芦侠账号登录，收藏、关注、发帖记录等云端数据自动同步。本地下载的资源文件存放在模拟器磁盘目录，需要按路径手动整理与备份。</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">稳</div>
+          <h3>来源安全可控</h3>
+          <p>优先从官方应用商店或官网渠道获取安装包，核对包名与签名信息，避免来路不明的「绿色版」「破解版」带来的隐私与稳定性风险。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- INSTALL -->
+  <section id="install" class="alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">安装教程</p>
+        <h2>葫芦侠电脑版四步部署流程</h2>
+        <p>下面这套流程针对 Windows 10 与 Windows 11 的 64 位系统编写，按顺序执行即可完成从零到可用的部署。若中途出现异常，可对照后文「配置要求」与「常见问题」两节定位原因。</p>
+      </div>
+      <div class="steps">
+        <article class="step">
+          <h3>检查系统环境</h3>
+          <p>确认系统为 64 位、内存不少于 8GB，并在 BIOS 中开启 Intel VT-x 或 AMD-V 虚拟化技术，否则模拟器会提示无法启动。</p>
+        </article>
+        <article class="step">
+          <h3>安装安卓模拟器</h3>
+          <p>选择主流模拟器进行安装，安装路径建议使用纯英文目录，避免含空格或特殊字符，减少后续识别安装包时的异常。</p>
+        </article>
+        <article class="step">
+          <h3>获取安卓版安装包</h3>
+          <p>从官方渠道下载葫芦侠安卓安装包，确认版本号与更新日期，安装前核对文件大小与来源，不安装第三方打包版本。</p>
+        </article>
+        <article class="step">
+          <h3>拖入安装并登录</h3>
+          <p>将安装包拖入模拟器窗口完成安装，启动后使用手机号登录，随后在设置中开启高帧率与合适的显示分辨率。</p>
+        </article>
+      </div>
+      <div class="split" style="margin-top:2rem">
+        <img src="https://images.unsplash.com/photo-1547082299-de196ea013d6?auto=format&fit=crop&w=900&q=70" width="900" height="600" alt="在显示器上配置葫芦侠电脑版的模拟器分辨率与性能参数" loading="lazy">
+        <div>
+          <h3>安装后值得立即调整的三项设置</h3>
+          <ul class="checklist">
+            <li><strong>分辨率与 DPI：</strong>将显示分辨率设为 1920×1080 或按屏幕比例自定义，DPI 取 240 左右，界面元素不易过小。</li>
+            <li><strong>CPU 与内存分配：</strong>四核处理器分配给模拟器 2 至 4 核、内存 4GB，兼顾流畅度与系统稳定性。</li>
+            <li><strong>显卡渲染模式：</strong>有独立显卡时优先选择直接渲染模式，画面卡顿时可切换到兼容模式对照测试。</li>
+            <li><strong>按键映射：</strong>为列表翻页、搜索、返回等常用操作绑定快捷键，鼠标滚轮可实现帖子快速滚动。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TOPICS with search/filter -->
+  <section id="topics">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">使用专题</p>
+        <h2>葫芦侠电脑版使用专题：检索需要的经验</h2>
+        <p>本站整理了十二条与电脑端运行直接相关的实践经验，覆盖界面布局、资源整理、多开管理、网络优化等场景。使用下方搜索框按标题或摘要过滤，也可以点击标签快速切换分类。</p>
+      </div>
+
+      <div class="toolbar">
+        <div class="search-box">
+          <label class="sr-only" for="searchInput">搜索专题</label>
+          <input id="searchInput" type="search" placeholder="搜索专题，例如：多开、分辨率、缓存" autocomplete="off">
+        </div>
+        <div class="tags" role="group" aria-label="专题分类筛选">
+          <button class="tag on" type="button" data-cat="all">全部</button>
+          <button class="tag" type="button" data-cat="install">安装部署</button>
+          <button class="tag" type="button" data-cat="perf">性能画面</button>
+          <button class="tag" type="button" data-cat="data">数据账号</button>
+          <button class="tag" type="button" data-cat="net">网络连接</button>
+        </div>
+      </div>
+      <p class="result-count" id="resultCount" aria-live="polite">共 12 篇专题</p>
+
+      <div class="grid-3" id="topicGrid">
+
+        <article class="topic" data-cat="install" data-tags="安装部署 安装包 版本 校验">
+          <img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=800&q=70" width="800" height="450" alt="核对葫芦侠电脑版安装包的版本号与来源信息" loading="lazy">
+          <div class="topic-body">
+            <p class="meta">安装部署 · 2026-11-28</p>
+            <h3>安装包版本如何核对</h3>
+            <p>电脑端安装包来自安卓版分发渠道，版本号可以直接决定功能完整度。建议安装前对照官网公告的版本号、更新日期与包体大小，三项一致再开始安装。遇到来源不明的二次打包版本，一律跳过，避免权限滥用与静默安装插件。</p>
+            <div class="topic-actions">
+              <button class="act like" type="button" data-like="0" aria-pressed="false">♡ <span class="num">128</span></button>
+              <button class="act save" type="button" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="topic" data-cat="install" data-tags="安装部署 虚拟化 BIOS 启动失败">
+          <img src="https://images.unsplash.com/photo-1555617981-dac3880eac6e?auto=format&fit=crop&w=800&q=70" width="800" height="450" alt="在电脑 BIOS 中开启虚拟化技术以支持葫芦侠电脑版运行" loading="lazy">
+          <div class="topic-body">
+            <p class="meta">安装部署 · 2026-11-21</p>
+            <h3>虚拟化开启与启动报错</h3>
+            <p>模拟器提示「虚拟化未开启」是最常见的新手障碍。进入 BIOS 找到 VT-x 或 SVM 选项设为 Enabled 后保存重启即可。若已开启仍报错，检查系统中是否与其他虚拟化软件冲突，必要时关闭对应的系统虚拟化组件。</p>
+            <div class="topic-actions">
+              <button class="act like" type="button" data-like="0" aria-pressed="false">♡ <span class="num">96</span></button>
+              <button class="act save" type="button" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="topic" data-cat="perf" data-tags="性能画面 分辨率 DPI 显示">
+          <img src="https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?auto=format&fit=crop&w=800&q=70" width="800" height="450" alt="调整葫芦侠电脑版窗口分辨率后大屏显示清晰的社区列表" loading="lazy">
+          <div class="topic-body">
+            <p class="meta">性能画面 · 2026-11-15</p>
+            <h3>分辨率与 DPI 的黄金搭配</h3>
+            <p>默认分辨率下，电脑屏幕上的文字容易显得松散。把分辨率提到 1920×1080 并配合 240 左右的 DPI，列表密度与阅读舒适度会明显改善。超宽屏用户建议使用自定义分辨率并取消窗口拉伸，避免画面变形。</p>
+            <div class="topic-actions">
+              <button class="act like" type="button" data-like="0" aria-pressed="false">♡ <span class="num">173</span></button>
+              <button class="act save" type="button" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="topic" data-cat="perf" data-tags="性能画面 帧率 渲染 显卡">
+          <img src="https://images.unsplash.com/photo-1531297484001-80022131f5a1?auto=format&fit=crop&w=800&q=70" width="800" height="450" alt="独立显卡电脑上为葫芦侠设置高帧率渲染模式的性能面板" loading="lazy">
+          <div class="topic-body">
+            <p class="meta">性能画面 · 2026-11-09</p>
+            <h3>帧率稳定与渲染模式选择</h3>
+            <p>开启高帧率后列表滚动更顺滑，但显卡占用也会上升。独立显卡用户可优先尝试直接渲染，核显或老旧显卡建议保留兼容模式。若出现画面撕裂或色块，先降低帧率上限，再逐步调整渲染模式做对照。</p>
+            <div class="topic-actions">
+              <button class="act like" type="button" data-like="0" aria-pressed="false">♡ <span class="num">141</span></button>
+              <button class="act save" type="button" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="topic" data-cat="data" data-tags="数据账号 多开 实例 管理">
+          <img src="https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?auto=format&fit=crop&w=800&q=70" width="800" height="450" alt="在电脑上同时运行多个葫芦侠电脑版模拟器实例进行多开管理" loading="lazy">
+          <div class="topic-body">
+            <p class="meta">数据账号 · 2026-11-03</p>
+            <h3>多开实例的合理用法</h3>
+            <p>模拟器多开适合同时整理不同主题的收藏与资源，每个实例独立占用内存。建议单机多开不超过三个，并为每个实例命名以便识别。多开时登录不同账号，不要在同一实例内频繁切换账号，减少风控提示。</p>
+            <div class="topic-actions">
+              <button class="act like" type="button" data-like="0" aria-pressed="false">♡ <span class="num">88</span></button>
+              <button class="act save" type="button" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="topic" data-cat="data" data-tags="数据账号 缓存 备份 目录">
+          <img src="https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=800&q=70" width="800" height="450" alt="浏览葫芦侠电脑版的本地缓存目录并整理下载的资源文件" loading="lazy">
+          <div class="topic-body">
+            <p class="meta">数据账号 · 2026-10-27</p>
+            <h3>缓存目录与资源归档</h3>
+            <p>电脑端下载的资源通常落在模拟器虚拟磁盘中，直接打开路径比在手机上更容易整理。建议定期把下载目录中已确认的文件复制到本机资料盘，再清理应用内缓存，既保留成果也释放虚拟磁盘空间。</p>
+            <div class="topic-actions">
+              <button class="act like" type="button" data-like="0" aria-pressed="false">♡ <span class="num">112</span></button>
+              <button class="act save" type="button" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="topic" data-cat="net" data-tags="网络连接 登录 延迟 代理">
+          <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=800&q=70" width="800" height="450" alt="检查葫芦侠电脑版运行时的网络连接状态与延迟情况" loading="lazy">
+          <div class="topic-body">
+            <p class="meta">网络连接 · 2026-10-20</p>
+            <h3>登录缓慢与加载超时排查</h3>
+            <p>登录转圈与列表加载超时多数与网络链路有关。先在模拟器设置中确认网络模式为默认桥接，再测试本机浏览器能否正常访问。若本机正常而模拟器异常，重启模拟器的网络服务通常可以恢复。</p>
+            <div class="topic-actions">
+              <button class="act like" type="button" data-like="0" aria-pressed="false">♡ <span class="num">134</span></button>
+              <button class="act save" type="button" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="topic" data-cat="perf" data-tags="性能画面 键盘 快捷键 习惯">
+          <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=800&q=70" width="800" height="450" alt="为葫芦侠电脑版配置键盘快捷键与鼠标滚轮的映射方案" loading="lazy">
+          <div class="topic-body">
+            <p class="meta">性能画面 · 2026-10-14</p>
+            <h3>键鼠操作习惯改造</h3>
+            <p>电脑端最大的优势是键鼠效率。把返回绑定到 Esc、刷新绑定到 F5、搜索绑定到 Ctrl+F，配合鼠标滚轮滚动帖子，日常浏览速度可以提升不少。映射方案按个人习惯保存为配置，换电脑时直接导入。</p>
+            <div class="topic-actions">
+              <button class="act like" type="button" data-like="0" aria-pressed="false">♡ <span class="num">157</span></button>
+              <button class="act save" type="button" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="topic" data-cat="install" data-tags="安装部署 卸载 残留 清理">
+          <img src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=800&q=70" width="800" height="450" alt="清理葫芦侠电脑版模拟器卸载后的残留文件与安装目录" loading="lazy">
+          <div class="topic-body">
+            <p class="meta">安装部署 · 2026-10-08</p>
+            <h3>正确卸载与残留清理</h3>
+            <p>仅在系统层面卸载模拟器，虚拟磁盘与安装目录可能仍有残留，占用数 GB 空间。建议先导出需要保留的数据，再通过模拟器自带的多开管理器删除实例，最后手动检查安装路径与公共目录是否清空。</p>
+            <div class="topic-actions">
+              <button class="act like" type="button" data-like="0" aria-pressed="false">♡ <span class="num">73</span></button>
+              <button class="act save" type="button" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="topic" data-cat="data" data-tags="数据账号 同步 收藏 关注">
+          <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=70" width="800" height="450" alt="手机与电脑端同时查看葫芦侠账号中的收藏与关注列表" loading="lazy">
+          <div class="topic-body">
+            <p class="meta">数据账号 · 2026-10-01</p>
+            <h3>手机与电脑端数据同步边界</h3>
+            <p>账号维度的数据，如收藏、关注、发帖与评论，均为云端存储，跨端可见。而下载到本地的资源、模拟器内生成的临时文件不会自动同步。清楚这条边界，可以避免误以为文件丢失而重复下载。</p>
+            <div class="topic-actions">
+              <button class="act like" type="button" data-like="0" aria-pressed="false">♡ <span class="num">102</span></button>
+              <button class="act save" type="button" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="topic" data-cat="net" data-tags="网络连接 稳定性 断连 重试">
+          <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=800&q=70" width="800" height="450" alt="排查葫芦侠电脑版长时间挂机后出现的网络断连现象" loading="lazy">
+          <div class="topic-body">
+            <p class="meta">网络连接 · 2026-09-24</p>
+            <h3>长时间挂机不断连的做法</h3>
+            <p>模拟器长时间运行后网络服务可能进入休眠。将系统电源计划设为高性能、关闭网卡节能选项，并在模拟器设置中禁用后台自动清理，可以显著减少断连。仍出现掉线时，直接重启实例比反复登录更稳妥。</p>
+            <div class="topic-actions">
+              <button class="act like" type="button" data-like="0" aria-pressed="false">♡ <span class="num">91</span></button>
+              <button class="act save" type="button" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="topic" data-cat="perf" data-tags="性能画面 内存 占用 卡顿">
+          <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=800&q=70" width="800" height="450" alt="通过任务管理器观察葫芦侠电脑版运行时的内存占用情况" loading="lazy">
+          <div class="topic-body">
+            <p class="meta">性能画面 · 2026-09-17</p>
+            <h3>内存占用过高怎么办</h3>
+            <p>连续浏览大量图文帖子后，模拟器内存会逐步攀升。定期在应用内清理缓存、关闭不用的多开实例、把虚拟内存调到系统自动管理，是最直接的三项措施。8GB 内存的机器建议单实例运行并保留至少 2GB 空闲。</p>
+            <div class="topic-actions">
+              <button class="act like" type="button" data-like="0" aria-pressed="false">♡ <span class="num">119</span></button>
+              <button class="act save" type="button" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+      <p class="empty-note" id="emptyNote" hidden>没有匹配的专题，试试更换关键词或切换到「全部」分类。</p>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section id="features" class="alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">功能解析</p>
+        <h2>为什么在电脑上使用葫芦侠值得长期保留</h2>
+        <p>把移动应用搬到电脑桌面，不只是屏幕变大。对内容浏览、资源管理与账号运营类需求来说，电脑端的键鼠输入、多窗口并排与文件系统访问，能带来移动端无法替代的连续工作流。</p>
+      </div>
+      <div class="split">
+        <div>
+          <h3>三个真实的使用增益</h3>
+          <p><strong>一是阅读效率。</strong>长图文帖在 1080P 以上分辨率下可以完整展开，配合滚轮连续浏览，翻页次数明显减少；同时打开多个实例对照不同主题，信息对比一目了然。</p>
+          <p><strong>二是资源整理。</strong>模拟器磁盘目录可由文件管理器直接访问，下载后的资源按类型归档、去重、备份都更方便，不再受手机存储空间碎片化困扰。</p>
+          <p><strong>三是输入体验。</strong>发帖与评论使用实体键盘输入，长文本编辑速度提升，粘贴、复制、截图投稿等桌面习惯可以完整保留。</p>
+          <ul class="checklist">
+            <li>帖子阅读不再受屏幕宽度限制，图片可放大到接近原始尺寸</li>
+            <li>收藏列表与关注动态可在桌面端批量整理</li>
+            <li>多实例对照，适合同时关注多个兴趣分区</li>
+            <li>本地归档与云同步结合，重要内容不会因设备更换而遗漏</li>
+          </ul>
+        </div>
+        <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=900&q=70" width="900" height="600" alt="在电脑大屏上并排浏览葫芦侠电脑版社区帖子并整理收藏内容" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <!-- SPECS -->
+  <section id="specs">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">配置要求</p>
+        <h2>葫芦侠电脑版运行环境与推荐配置</h2>
+        <p>下表给出两档参考配置。系统为 64 位 Windows 10 及以上时，最低配置即可完成基础使用；如果希望稳定开启高帧率与多开，建议按推荐配置准备。</p>
+      </div>
+      <table>
+        <caption class="sr-only">葫芦侠电脑版运行环境配置参考表</caption>
+        <thead>
+          <tr><th scope="col">项目</th><th scope="col">最低配置</th><th scope="col">推荐配置</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>操作系统</td><td>Windows 10 64 位</td><td>Windows 11 64 位</td></tr>
+          <tr><td>处理器</td><td>双核四线程 2.5GHz 以上</td><td>四核八线程 3.0GHz 以上</td></tr>
+          <tr><td>内存</td><td>8GB</td><td>16GB</td></tr>
+          <tr><td>显卡</td><td>集成显卡，支持 DirectX 11</td><td>独立显卡，显存 2GB 以上</td></tr>
+          <tr><td>磁盘空间</td><td>10GB 可用空间</td><td>30GB 可用空间，固态硬盘</td></tr>
+          <tr><td>虚拟化</td><td>需在 BIOS 中开启</td><td>开启，并关闭冲突虚拟化组件</td></tr>
+        </tbody>
+      </table>
+      <p style="margin-top:1rem;font-size:.9rem;color:var(--ink-3)">提示：配置数值为通用参考，实际占用与所选模拟器版本、显示分辨率、同时运行实例数量相关。固态硬盘对启动速度的影响最为明显。</p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">常见问题</p>
+        <h2>葫芦侠电脑版问答</h2>
+        <p>以下问题来自用户咨询频率最高的场景，点击标题即可展开答案。</p>
+      </div>
+      <div id="faqList">
+        <div class="faq-item open">
+          <button class="faq-q" type="button" aria-expanded="true">葫芦侠电脑版是官方原生客户端吗？<span class="chev" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>官方未单独发布 Windows 原生安装包。当前主流方式是使用安卓模拟器运行安卓版葫芦侠，功能与移动端一致，电脑端体验差异主要体现在显示尺寸与键鼠输入上。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">安装后打不开或闪退怎么处理？<span class="chev" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>先确认虚拟化已开启、安装路径无中文与空格，再检查是否安装了与模拟器冲突的虚拟化软件。仍闪退时，切换到兼容渲染模式并降低分辨率，或清除模拟器数据后重新安装安装包。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">电脑端可以多开吗，会不会互相影响？<span class="chev" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>可以多开，每个实例拥有独立的数据空间，互不干扰。需要注意的是内存占用会成倍增加，建议根据本机内存控制在三个实例以内，并为每个实例设置清晰的名称。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">手机上的收藏和关注会同步到电脑端吗？<span class="chev" aria-expanded="false">0</span></button>
+          <div class="faq-a"><p>会。收藏、关注、发帖与评论属于账号云端数据，只要登录同一账号即可跨端查看。下载到本地的资源文件与临时缓存不会自动同步，需要手动迁移。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">下载的资源文件存在电脑哪里？<span class="chev" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>默认存放在模拟器的虚拟磁盘目录中，可通过模拟器设置里的共享文件夹或磁盘路径找到。建议先把目录映射到本机磁盘，便于后续归档与备份。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">支持与反馈</p>
+        <h2>遇到部署问题，这里可以帮上忙</h2>
+        <p>本站由使用经验整理而来，持续更新安装流程、模拟器兼容性说明与常见故障对照。如果你的设备环境比较特殊，可以提交反馈，我们会在后续版本补充对应说明。</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <div class="icon" aria-hidden="true">询</div>
+          <h3>安装前自检</h3>
+          <p>系统位数、内存容量、虚拟化状态、磁盘剩余空间，四项确认无误后成功率最高。</p>
+        </article>
+        <article class="card">
+          <div class="icon orange" aria-hidden="true">报</div>
+          <h3>问题反馈</h3>
+          <p>描述现象、系统版本与模拟器版本，附上报错截图，可以大幅缩短定位时间。</p>
+          <p style="margin-top:.7rem"><button class="btn btn-ghost" id="openReport" type="button">提交反馈</button></p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">更</div>
+          <h3>内容更新</h3>
+          <p>专题内容每月复核一次，模拟器版本升级后同步调整截图与参数建议，保持教程可用。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="logo" style="margin-bottom:.7rem">
+          <span class="logo-mark" aria-hidden="true">葫</span>
+          <span>葫芦侠电脑版</span>
+        </div>
+        <p class="foot-desc">葫芦侠电脑版使用指南站点，专注电脑端运行方案、安装教程与常见问题整理，帮助用户在 Windows 环境下稳定使用安卓版葫芦侠。</p>
+      </div>
+      <div>
+        <h4>页面导航</h4>
+        <ul>
+          <li><a href="#overview">方案概览</a></li>
+          <li><a href="#install">安装教程</a></li>
+          <li><a href="#topics">使用专题</a></li>
+          <li><a href="#features">功能解析</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>热门专题</h4>
+        <ul>
+          <li><a href="#topics">分辨率与 DPI 设置</a></li>
+          <li><a href="#topics">多开实例管理</a></li>
+          <li><a href="#topics">缓存目录整理</a></li>
+          <li><a href="#topics">网络超时排查</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>联系与说明</h4>
+        <ul>
+          <li>服务热线：400-860-2688</li>
+          <li>反馈邮箱：support@huluxia-pc.com</li>
+          <li>工作时间：周一至周六 9:00-18:00</li>
+          <li><a href="#faq">常见问题汇总</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyright">
+      <span>© 2026 葫芦侠电脑版官网 · 内容仅供使用参考</span>
+      <span>最后更新：2026 年 12 月 3 日</span>
+    </div>
+  </div>
+</footer>
+
+<button id="toTop" type="button" aria-label="回到页面顶部">↑</button>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal-backdrop" id="reportModal" role="dialog" aria-modal="true" aria-labelledby="reportTitle">
+  <div class="modal">
+    <button class="modal-close" type="button" id="closeReport" aria-label="关闭反馈窗口">关闭</button>
+    <h3 id="reportTitle">提交问题反馈</h3>
+    <p>请简要描述你在部署葫芦侠电脑版时遇到的状况，例如系统版本、模拟器版本与报错信息。</p>
+    <label class="sr-only" for="reportText">反馈内容</label>
+    <textarea id="reportText" placeholder="例如：Windows 11 24H2，模拟器 12 版，启动后提示虚拟化未开启……"></textarea>
+    <button class="btn btn-primary" id="sendReport" type="button">提交反馈</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* 1. 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var mainNav = document.getElementById('mainNav');
+  navToggle.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navToggle.textContent = open ? '✕ 关闭' : '☰ 菜单';
+  });
+  mainNav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && mainNav.classList.contains('open')){
+      mainNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+      navToggle.textContent = '☰ 菜单';
+    }
+  });
+
+  /* 2. Toast 提示 */
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2000);
+  }
+
+  /* 3. 复制链接 */
+  document.getElementById('copyLink').addEventListener('click', function(){
+    var url = window.location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){ toast('本页链接已复制到剪贴板'); });
+    }else{
+      var tmp = document.createElement('textarea');
+      tmp.value = url;
+      document.body.appendChild(tmp);
+      tmp.select();
+      try{ document.execCommand('copy'); toast('本页链接已复制到剪贴板'); }catch(e){ toast('复制失败，请手动复制地址栏链接'); }
+      document.body.removeChild(tmp);
+    }
+  });
+
+  /* 4. 专题搜索 + 标签筛选 */
+  var searchInput = document.getElementById('searchInput');
+  var resultCount = document.getElementById('resultCount');
+  var emptyNote = document.getElementById('emptyNote');
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#topicGrid .topic'));
+  var tags = Array.prototype.slice.call(document.querySelectorAll('.tag'));
+  var currentCat = 'all';
+
+  function applyFilter(){
+    var q = (searchInput.value || '').trim().toLowerCase();
+    var visible = 0;
+    cards.forEach(function(card){
+      var cat = card.getAttribute('data-cat');
+      var text = (card.textContent + ' ' + card.getAttribute('data-tags')).toLowerCase();
+      var catOK = (currentCat === 'all') || (cat === currentCat);
+      var qOK = !q || text.indexOf(q) > -1;
+      var show = catOK && qOK;
+      card.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    resultCount.textContent = '共 ' + visible + ' 篇专题';
+    emptyNote.hidden = visible !== 0;
+  }
+
+  searchInput.addEventListener('input', applyFilter);
+  tags.forEach(function(t){
+    t.addEventListener('click', function(){
+      tags.forEach(function(x){ x.classList.remove('on'); });
+      t.classList.add('on');
+      currentCat = t.getAttribute('data-cat');
+      applyFilter();
+    });
+  });
+
+  /* 5. 点赞与收藏状态 */
+  document.querySelectorAll('.act.like').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var numEl = btn.querySelector('.num');
+      var n = parseInt(numEl.textContent, 10) || 0;
+      var liked = btn.classList.toggle('liked');
+      numEl.textContent = liked ? (n + 1) : (n - 1);
+      btn.setAttribute('aria-pressed', liked ? 'true' : 'false');
+      btn.firstChild.nodeValue = liked ? '♥ ' : '♡ ';
+      toast(liked ? '已点赞，感谢你的推荐' : '已取消点赞');
+    });
+  });
+  document.querySelectorAll('.act.save').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var saved = btn.classList.toggle('saved');
+      btn.setAttribute('aria-pressed', saved ? 'true' : 'false');
+      btn.textContent = saved ? '★ 已收藏' : '☆ 收藏';
+      toast(saved ? '已加入收藏，可在账号中查看' : '已取消收藏');
+    });
+  });
+
+  /* 6. FAQ 手风琴 */
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    var q = item.querySelector('.faq-q');
+    q.addEventListener('click', function(){
+      var willOpen = !item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(function(it){
+        it.classList.remove('open');
+        var b = it.querySelector('.faq-q');
+        b.setAttribute('aria-expanded','false');
+        var c = it.querySelector('.chev');
+        if(c) c.textContent = '+';
+      });
+      if(willOpen){
+        item.classList.add('open');
+        q.setAttribute('aria-expanded','true');
+        var chev = item.querySelector('.chev');
+        if(chev) chev.textContent = '+';
+      }
+    });
+  });
+
+  /* 7. 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 420){ toTop.classList.add('show'); }
+    else{ toTop.classList.remove('show'); }
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  /* 8. 反馈弹窗 */
+  var reportModal = document.getElementById('reportModal');
+  var reportText = document.getElementById('reportText');
+  function openModal(){
+    reportModal.classList.add('show');
+    reportText.focus();
+  }
+  function closeModal(){
+    reportModal.classList.remove('show');
+  }
+  document.getElementById('openReport').addEventListener('click', openModal);
+  document.getElementById('closeReport').addEventListener('click', closeModal);
+  reportModal.addEventListener('click', function(e){
+    if(e.target === reportModal) closeModal();
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && reportModal.classList.contains('show')) closeModal();
+  });
+  document.getElementById('sendReport').addEventListener('click', function(){
+    if(reportText.value.trim().length < 5){
+      toast('请先填写不少于 5 个字的反馈内容');
+      reportText.focus();
+      return;
+    }
+    reportText.value = '';
+    closeModal();
+    toast('反馈已提交，感谢你的协助');
+  });
+
+  /* 9. 导航高亮当前分区 */
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav a'));
+  var sections = navLinks.map(function(a){ return document.querySelector(a.getAttribute('href')); }).filter(Boolean);
+  if('IntersectionObserver' in window && sections.length){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          var id = '#' + en.target.id;
+          navLinks.forEach(function(a){
+            a.classList.toggle('active', a.getAttribute('href') === id);
+          });
+        }
+      });
+    }, {rootMargin:'-45% 0px -50% 0px', threshold:0});
+    sections.forEach(function(s){ io.observe(s); });
+  }
+
+})();
+</script>
+</body>
+</html>
